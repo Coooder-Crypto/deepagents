@@ -2,6 +2,13 @@
 
 # Deep Agents Code Changelog
 
+## [0.1.52](https://github.com/langchain-ai/deepagents/compare/deepagents-code==0.1.51...deepagents-code==0.1.52) (2026-07-31)
+
+
+### Features
+
+* **code:** load hooks from installed plugins ([#5198](https://github.com/langchain-ai/deepagents/issues/5198)) ([0828b02](https://github.com/langchain-ai/deepagents/commit/0828b02d30c7b5557ecfce7c4a4039e0d9c4c571))
+
 ## [0.1.51](https://github.com/langchain-ai/deepagents/compare/deepagents-code==0.1.50...deepagents-code==0.1.51) (2026-07-31)
 
 ### Features
