@@ -25,6 +25,7 @@ from deepagents_code.ui import (
     show_skills_info_help,
     show_skills_list_help,
     show_threads_delete_help,
+    show_threads_export_help,
     show_update_help,
 )
 
@@ -81,6 +82,11 @@ class TestHelpScreenExamples:
     def test_threads_delete_help_has_dry_run(self) -> None:
         text = self._render(show_threads_delete_help)
         assert "--dry-run" in text
+
+    def test_threads_export_help_has_examples(self) -> None:
+        text = self._render(show_threads_export_help)
+        assert "Examples:" in text
+        assert "dcode threads export abc123 --format text" in text
 
     def test_skills_delete_help_has_dry_run(self) -> None:
         text = self._render(show_skills_delete_help)

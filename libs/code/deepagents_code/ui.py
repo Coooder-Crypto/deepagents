@@ -910,6 +910,7 @@ def show_threads_help() -> None:
     console.print("[bold]Commands:[/bold]", style=theme.PRIMARY)
     console.print("  list|ls           List all threads")
     console.print("  delete <ID>       Delete a thread")
+    console.print("  export <ID>       Export tool-call and approval history")
     console.print()
     _print_option_section()
     console.print()
@@ -918,6 +919,7 @@ def show_threads_help() -> None:
     console.print("  dcode threads list -n 10")
     console.print("  dcode threads list --agent mybot")
     console.print("  dcode threads delete abc123")
+    console.print("  dcode threads export abc123 --format text")
     console.print()
 
 
@@ -934,6 +936,24 @@ def show_threads_delete_help() -> None:
     console.print("[bold]Examples:[/bold]", style=theme.PRIMARY)
     console.print("  dcode threads delete abc123")
     console.print("  dcode threads delete abc123 --dry-run")
+    console.print()
+
+
+def show_threads_export_help() -> None:
+    """Show help information for the `threads export` subcommand."""
+    console.print()
+    console.print("[bold]Usage:[/bold]", style=theme.PRIMARY)
+    console.print("  dcode threads export <ID> [options]")
+    console.print()
+    _print_option_section(
+        "  --json                  Emit a JSON envelope instead of JSONL",
+        "  --format {jsonl,text}   Output format (default: jsonl)",
+    )
+    console.print()
+    console.print("[bold]Examples:[/bold]", style=theme.PRIMARY)
+    console.print("  dcode threads export abc123")
+    console.print("  dcode threads export abc123 --json")
+    console.print("  dcode threads export abc123 --format text")
     console.print()
 
 

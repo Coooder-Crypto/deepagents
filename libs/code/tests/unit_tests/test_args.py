@@ -9,7 +9,11 @@ import pytest
 from rich.console import Console
 
 from deepagents_code.main import parse_args
-from deepagents_code.ui import show_help, show_threads_list_help
+from deepagents_code.ui import (
+    show_help,
+    show_threads_export_help,
+    show_threads_list_help,
+)
 
 
 class TestInitialPromptArg:
@@ -370,6 +374,14 @@ class TestSubcommandHelpFlags:
         self._run_help(
             ["deepagents", "threads", "delete", "-h"],
             must_contain="delete",
+            must_not_contain="--sandbox",
+        )
+
+    def test_threads_export_help(self) -> None:
+        """Running `deepagents threads export -h` shows export-specific help."""
+        self._run_help(
+            ["deepagents", "threads", "export", "abc123", "-h"],
+            must_contain="--format",
             must_not_contain="--sandbox",
         )
 
@@ -872,6 +884,33 @@ class TestHelpScreenDrift:
             f"Flags in argparse but missing from show_threads_list_help(): {missing}\n"
             "Add them to the Options section in ui.show_threads_list_help()."
         )
+
+    def test_threads_export_flags_appear_in_help(self) -> None:
+        """Every export-specific flag appears in `show_threads_export_help`."""
+        stdout_buf = io.StringIO()
+        with (
+            patch.object(
+                sys, "argv", ["deepagents", "threads", "export", "abc123", "-h"]
+            ),
+            patch("sys.stdout", stdout_buf),
+            patch("deepagents_code.ui.console", Console(file=io.StringIO())),
+            pytest.raises(SystemExit),
+        ):
+            parse_args()
+        raw = stdout_buf.getvalue()
+        options_section = raw.split("options:")[-1] if "options:" in raw else raw
+        parser_flags = set(re.findall(r"--[\w][\w-]*", options_section))
+        parser_flags.discard("--help")
+
+        help_buf = io.StringIO()
+        with patch(
+            "deepagents_code.ui.console",
+            Console(file=help_buf, highlight=False, width=200),
+        ):
+            show_threads_export_help()
+        help_flags = set(re.findall(r"--[\w][\w-]*", help_buf.getvalue()))
+
+        assert not parser_flags - help_flags
 
 
 class TestJsonArg:

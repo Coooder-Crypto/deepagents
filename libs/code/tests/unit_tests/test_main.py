@@ -2673,6 +2673,34 @@ class TestThreadsListCwdArgparse:
         assert ns.cwd == "/some/path"
 
 
+class TestThreadsExportArgparse:
+    """Tests for `dcode threads export` argument parsing."""
+
+    @staticmethod
+    def _parse(argv: list[str]) -> Any:  # noqa: ANN401
+        from deepagents_code.main import parse_args
+
+        with patch("sys.argv", ["deepagents", *argv]):
+            return parse_args()
+
+    def test_format_omission_defers_to_output_mode(self) -> None:
+        args = self._parse(["threads", "export", "thread-1"])
+
+        assert args.thread_id == "thread-1"
+        assert args.export_format is None
+
+    def test_text_format_is_accepted(self) -> None:
+        args = self._parse(["threads", "export", "thread-1", "--format", "text"])
+
+        assert args.export_format == "text"
+
+    def test_json_output_mode_is_accepted(self) -> None:
+        args = self._parse(["threads", "export", "thread-1", "--json"])
+
+        assert args.output_format == "json"
+        assert args.export_format is None
+
+
 class TestCheckMcpProjectTrustPrompt:
     """The project MCP approval prompt should surface a docs link."""
 

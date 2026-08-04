@@ -1778,6 +1778,21 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Show what would happen without making changes",
     )
+    threads_export = threads_sub.add_parser(
+        "export",
+        help="Export a tool-call approval audit trail",
+        add_help=False,
+        parents=help_parent(_lazy_help("show_threads_export_help")),
+    )
+    add_json_output_arg(threads_export)
+    threads_export.add_argument("thread_id", help="Thread ID to export")
+    threads_export.add_argument(
+        "--format",
+        dest="export_format",
+        choices=["jsonl", "text"],
+        default=None,
+        help="Output format (default: jsonl)",
+    )
 
     update_parser = subparsers.add_parser(
         "update",
@@ -4555,6 +4570,19 @@ def cli_main() -> None:
                         output_format=output_format,
                     )
                 )
+            elif args.threads_command == "export":
+                from deepagents_code.thread_export import export_thread_command
+
+                export_format = args.export_format
+                if export_format is None:
+                    export_format = "json" if output_format == "json" else "jsonl"
+                if not asyncio.run(
+                    export_thread_command(
+                        args.thread_id,
+                        export_format=export_format,
+                    )
+                ):
+                    sys.exit(1)
             else:
                 # No subcommand provided, show threads help screen
                 show_threads_help()
